@@ -36,7 +36,7 @@ python ligo-alert/gcn-buffer_trigger.py
 
 To view logging information, load the screen session of interest.
 
-## lwacalim10
+# lwacalim10
 
 This is home to the relay client with OVRO-LWA observing response code. The client is run by `pipeline` user under systemd. The systemd service file is at `/home/pipeline/.config/systemd/user/ovro-alert.service`.
 
