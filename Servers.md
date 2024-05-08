@@ -1,18 +1,14 @@
 # major
 
-Home to the relay server and alert receiver processes. They are currently set up in screen sessions under the user "claw". The code is in `/home/claw/code/ovro-alert`.
+Home to the relay server and alert receiver processes. They are currently run by `systemd`. The code is in `/home/claw/code/ovro-alert` and service files are in /etcd/systemd/system.
 
-To manage them, log in to `131.215.200.144` ("major") and:
-
-```
-> screen -ls
-There are screens on:
-	105145.gcn	(12/12/2023 04:22:40 PM)	(Detached)
-	15042.chime	(09/25/2023 10:44:05 AM)	(Detached)
-	14805.relay	(09/25/2023 10:37:28 AM)	(Detached)
-	14663.ligo	(09/25/2023 10:36:38 AM)	(Detached)
+To manage them, log in to `131.215.200.144` ("major") and use `systemctl`. An example command to see the status (including recent logging) for the service `chime`:
 
 ```
+> systemctl status chime
+
+```
+
 
 To run the gcn reciever:
 ```
