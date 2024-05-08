@@ -6,10 +6,25 @@ To manage them, log in to `131.215.200.144` ("major") and use `systemctl`. An ex
 
 ```
 > systemctl status chime
-
+   Loaded: loaded (/etc/systemd/system/chime.service; static; vendor preset: enabled)
+   Active: active (running) since Wed 2024-05-08 16:35:06 EDT; 13min ago
+ Main PID: 223226 (bash)
+    Tasks: 34
+   Memory: 55.0M
+      CPU: 2.961s
+   CGroup: /system.slice/chime.service
+           ├─223226 /bin/bash -ec source /home/claw/anaconda3/bin/activate /home/claw/anaconda3/envs/py36 && twistd -n comet -v --subscribe chimefr
+           └─223241 /home/claw/anaconda3/envs/py36/bin/python /home/claw/anaconda3/envs/py36/bin/twistd -n comet -v --subscribe chimefrb.physics.mc
 ```
 
+The services are set to automatically restart after a failure. One can do that manually with root permissions:
+```
+sudo systemctl restart gcn
+```
 
+The services are named `chime`, `gcn`, `ligo`, and `relay`. The first three are receiver processes for event streams. The fourth is the relay server that holds and makes those messages available to clients.
+
+## How they are run in services
 To run the gcn reciever:
 ```
 python gcn-alert/gcn_receiver.py
